@@ -6,6 +6,8 @@
   "main": ".webpack/main",
   "scripts": {
     "start": "node scripts/start-forge.js",
+    "start:debug": "node scripts/start-debug.js",
+    "start:packaged": "node scripts/run-packaged.js",
     "cli": "node scripts/start-forge.js",
     "webui": "npm run cli -- --webui",
     "webui:remote": "npm run cli -- --webui --remote",
@@ -182,6 +184,7 @@
     "electronVersion": "^37.3.1"
   },
   "overrides": {
+    "@babel/traverse": "^7.27.7",
     "webpack-dev-server": "^5.2.2",
     "tmp": "^0.2.5",
     "body-parser": "^2.2.1",

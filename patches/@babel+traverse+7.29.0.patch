@@ -1,0 +1,32 @@
+diff --git a/node_modules/@babel/traverse/lib/index.js b/node_modules/@babel/traverse/lib/index.js
+index 1234567..89abcde 100644
+--- a/node_modules/@babel/traverse/lib/index.js
++++ b/node_modules/@babel/traverse/lib/index.js
+@@ -1,19 +1,23 @@
+ "use strict";
+ 
+ Object.defineProperty(exports, "__esModule", {
+-  value: true
++  value: true,
++  configurable: true
+ });
+ Object.defineProperty(exports, "Hub", {
+  enumerable: true,
++  configurable: true,
+  get: function () {
+     return _hub.default;
+   }
+ });
+ Object.defineProperty(exports, "NodePath", {
+   enumerable: true,
++  configurable: true,
+   get: function () {
+     return _index.default;
+   }
+ });
+ Object.defineProperty(exports, "Scope", {
+   enumerable: true,
++  configurable: true,
+   get: function () {
+     return _index2.default;
+   }

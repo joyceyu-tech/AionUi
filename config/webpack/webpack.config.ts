@@ -12,6 +12,13 @@ export const mainConfig: Configuration = {
    */
   mode: isDevelopment ? 'development' : 'production',
   devtool: isDevelopment ? 'source-map' : false,
+  // 持久化缓存：二次及以后 npm start 只做增量编译，显著缩短启动时间
+  cache: {
+    type: 'filesystem',
+    buildDependencies: {
+      config: [__filename],
+    },
+  },
   // entry: "./src/index.ts",
   entry: {
     index: './src/index.ts',

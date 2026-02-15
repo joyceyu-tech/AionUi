@@ -67,7 +67,8 @@ const { port: devServerPort, overridden: isDevPortOverridden } = resolveDevServe
 const loggerPort = resolveLoggerPort(devServerPort, isDevPortOverridden);
 
 const apkName = 'AionUi_' + packageJson.version + '_' + (process.env.arch || process.arch);
-const skipNativeRebuild = process.env.FORGE_SKIP_NATIVE_REBUILD === 'true';
+// Windows 上默认跳过原生模块重建（node-gyp 易失败）；显式设 FORGE_SKIP_NATIVE_REBUILD=false 时可强制重建（如打包时）
+const skipNativeRebuild = process.platform === 'win32' ? process.env.FORGE_SKIP_NATIVE_REBUILD !== 'false' : process.env.FORGE_SKIP_NATIVE_REBUILD === 'true';
 
 // Use target arch from build script, not host arch
 const targetArch = process.env.ELECTRON_BUILDER_ARCH || process.env.npm_config_target_arch || process.env.arch || process.arch;
@@ -115,7 +116,8 @@ module.exports = {
       : {}),
     ...(skipNativeRebuild
       ? {
-          onlyModules: [], // 开发启动时跳过原生模块重建，避免环境检查
+          onlyModules: [], // 开发启动时跳过原生模块重建，避免 node-gyp 在 Windows 上失败
+          ignoreModules: ['better-sqlite3', 'node-pty'], // 双重保险：即使重建流程被触发也跳过这些模块
         }
       : {}),
   },

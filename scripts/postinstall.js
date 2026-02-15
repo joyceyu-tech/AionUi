@@ -37,6 +37,13 @@ function runPostInstall() {
     console.error('Postinstall failed:', e.message);
     // Don't exit with error code to avoid breaking installation
   }
+
+  // Apply patches (e.g. @babel/traverse configurable fix for Node 20.x)
+  try {
+    require('child_process').execSync('npx patch-package', { stdio: 'inherit' });
+  } catch (_) {
+    // Ignore if no patches or patch-package not found
+  }
 }
 
 // Only run if this script is executed directly

@@ -79,7 +79,8 @@ src/
 
 ```bash
 # Development
-npm start              # Start dev environment
+npm start              # Start dev environment (recommended; first run compiles, later runs use webpack cache)
+npm run start:packaged  # Run packaged app from out/ (macOS/Linux; on Windows use npm start)
 npm run webui          # Start WebUI server
 
 # Code Quality
